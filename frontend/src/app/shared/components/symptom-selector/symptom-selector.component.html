@@ -1,0 +1,17 @@
+<div class="symptom-selector">
+  <div class="symptom-grid">
+    <div 
+      *ngFor="let symptom of symptoms"
+      class="symptom-card"
+      [class.selected]="selectedSymptoms.includes(symptom)"
+      (click)="toggleSymptom(symptom)">
+      <div class="symptom-icon">
+        <mat-icon>{{ symptom.icon || 'medical_services' }}</mat-icon>
+      </div>
+      <div class="symptom-content">
+        <h4>{{ symptom.name }}</h4>
+        <p>{{ symptom.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="medical-records">
+  <h1>Medical Records</h1>
+  <div class="records-grid">
+    <div *ngFor="let record of records" class="record-card">
+      <h3>{{ record.patient }}</h3>
+      <p>Diagnosis: {{ record.diagnosis }}</p>
+      <p>Date: {{ record.date }}</p>
+    </div>
+  </div>
+</div>

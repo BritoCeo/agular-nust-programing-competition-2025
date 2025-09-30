@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const dashboardRoutes = [{\n  path: '',\n  loadComponent: () => import('./dashboard.component').then(m => m.DashboardComponent)\n}];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

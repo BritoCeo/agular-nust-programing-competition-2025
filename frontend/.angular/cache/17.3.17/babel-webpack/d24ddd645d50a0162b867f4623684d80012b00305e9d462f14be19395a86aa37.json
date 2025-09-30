@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const treatmentsRoutes = [{\n  path: '',\n  loadComponent: () => import('./treatment-management/treatment-management.component').then(m => m.TreatmentManagementComponent)\n}];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

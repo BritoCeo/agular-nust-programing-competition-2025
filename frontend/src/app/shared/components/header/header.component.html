@@ -1,0 +1,91 @@
+<header class="header">
+  <div class="header-container">
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <div class="logo-icon">
+        <mat-icon>medical_services</mat-icon>
+      </div>
+      <div class="logo-text">
+        <h1>MESMTF</h1>
+        <span>Medical Expert System</span>
+      </div>
+    </div>
+    
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <!-- Notifications -->
+      <button class="action-btn notification-btn" [matMenuTriggerFor]="notificationMenu">
+        <mat-icon>notifications</mat-icon>
+        <span class="notification-badge" *ngIf="notificationCount > 0">{{ notificationCount }}</span>
+      </button>
+      
+      <mat-menu #notificationMenu="matMenu" class="notification-menu">
+        <div class="notification-header">
+          <h3>Notifications</h3>
+          <button mat-button color="primary" (click)="markAllAsRead()">Mark all as read</button>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="notification-list">
+          <div class="notification-item" *ngFor="let notification of notifications">
+            <div class="notification-icon">
+              <mat-icon>{{ notification.icon }}</mat-icon>
+            </div>
+            <div class="notification-content">
+              <h4>{{ notification.title }}</h4>
+              <p>{{ notification.message }}</p>
+              <span class="notification-time">{{ notification.time }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-menu>
+      
+      <!-- User Menu -->
+      <button class="user-menu-btn" [matMenuTriggerFor]="userMenu">
+        <div class="user-avatar">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ currentUser?.name }}</span>
+          <span class="user-role">{{ currentUser?.role | titlecase }}</span>
+        </div>
+        <mat-icon class="dropdown-icon">keyboard_arrow_down</mat-icon>
+      </button>
+      
+      <mat-menu #userMenu="matMenu" class="user-menu">
+        <div class="user-menu-header">
+          <div class="user-avatar-large">
+            <mat-icon>person</mat-icon>
+          </div>
+          <div class="user-details">
+            <h3>{{ currentUser?.name }}</h3>
+            <p>{{ currentUser?.email }}</p>
+            <span class="role-badge">{{ currentUser?.role | titlecase }}</span>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="goToProfile()">
+          <mat-icon>person</mat-icon>
+          <span>Profile</span>
+        </button>
+        <button mat-menu-item (click)="goToSettings()">
+          <mat-icon>settings</mat-icon>
+          <span>Settings</span>
+        </button>
+        <button mat-menu-item (click)="goToHelp()">
+          <mat-icon>help</mat-icon>
+          <span>Help & Support</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()" class="logout-btn">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+  
+  <!-- Header Progress Bar -->
+  <div class="header-progress" *ngIf="isLoading">
+    <div class="progress-bar"></div>
+  </div>
+</header>

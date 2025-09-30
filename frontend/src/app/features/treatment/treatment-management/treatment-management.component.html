@@ -1,0 +1,10 @@
+<div class="treatment-management">
+  <h1>Treatment Management</h1>
+  <div class="treatments-grid">
+    <div *ngFor="let treatment of treatments" class="treatment-card">
+      <h3>{{ treatment.patient }}</h3>
+      <p>Condition: {{ treatment.condition }}</p>
+      <p>Status: {{ treatment.status }}</p>
+    </div>
+  </div>
+</div>

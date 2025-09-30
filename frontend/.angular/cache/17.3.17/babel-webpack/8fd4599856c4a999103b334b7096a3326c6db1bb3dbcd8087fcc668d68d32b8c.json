@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const diagnosisRoutes = [{\n  path: '',\n  loadComponent: () => import('./symptom-checker/symptom-checker.component').then(m => m.SymptomCheckerComponent)\n}];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

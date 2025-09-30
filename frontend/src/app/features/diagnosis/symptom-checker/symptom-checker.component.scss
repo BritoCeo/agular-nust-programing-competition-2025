@@ -1,0 +1,46 @@
+.symptom-checker {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  .checker-header {
+    text-align: center;
+    margin-bottom: 32px;
+    
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a202c;
+      margin: 0 0 8px 0;
+    }
+    
+    p {
+      font-size: 18px;
+      color: #718096;
+      margin: 0;
+    }
+  }
+  
+  .checker-content {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+    
+    .step-content {
+      h2 {
+        font-size: 24px;
+        font-weight: 600;
+        color: #2d3748;
+        margin: 0 0 24px 0;
+      }
+    }
+  }
+  
+  .checker-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}

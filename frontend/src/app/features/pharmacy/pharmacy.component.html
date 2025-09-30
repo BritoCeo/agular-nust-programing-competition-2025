@@ -1,0 +1,11 @@
+<div class="pharmacy">
+  <h1>Pharmacy Management</h1>
+  <div class="medications-grid">
+    <div *ngFor="let med of medications" class="medication-card">
+      <h3>{{ med.name }}</h3>
+      <p>Dosage: {{ med.dosage }}</p>
+      <p>Stock: {{ med.stock }}</p>
+      <p>Price: ${{ med.price }}</p>
+    </div>
+  </div>
+</div>

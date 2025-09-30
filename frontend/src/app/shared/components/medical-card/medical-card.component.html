@@ -1,0 +1,38 @@
+<div 
+  class="medical-card"
+  [class]="'card-' + color"
+  [class.clickable]="clickable"
+  [class.loading]="loading"
+  (click)="onCardClick()">
+  
+  <!-- Card Header -->
+  <div class="card-header">
+    <div class="card-icon">
+      <mat-icon>{{ icon }}</mat-icon>
+    </div>
+    <div class="card-trend" *ngIf="trend">
+      <mat-icon [class]="'trend-' + trend.direction">
+        {{ trend.direction === 'up' ? 'trending_up' : 'trending_down' }}
+      </mat-icon>
+      <span [class]="'trend-' + trend.color">{{ trend.value }}</span>
+    </div>
+  </div>
+
+  <!-- Card Content -->
+  <div class="card-content">
+    <h3 class="card-value">{{ value }}</h3>
+    <h4 class="card-title">{{ title }}</h4>
+    <p class="card-subtitle">{{ subtitle }}</p>
+  </div>
+
+  <!-- Card Footer -->
+  <div class="card-footer" *ngIf="clickable">
+    <span class="card-link">View Details</span>
+    <mat-icon>arrow_forward</mat-icon>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" *ngIf="loading">
+    <mat-spinner diameter="24"></mat-spinner>
+  </div>
+</div>

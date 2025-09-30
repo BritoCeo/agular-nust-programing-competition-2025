@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const reportsRoutes = [{\n  path: '',\n  loadComponent: () => import('./reports.component').then(m => m.ReportsComponent)\n}];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

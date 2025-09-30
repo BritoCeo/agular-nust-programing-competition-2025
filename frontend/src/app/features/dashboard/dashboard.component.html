@@ -1,0 +1,285 @@
+<div class="dashboard">
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="welcome-section">
+        <div class="greeting-container">
+          <h1 class="welcome-title">
+            <span class="greeting">Good {{ getTimeOfDay() }},</span>
+            <span class="user-name">{{ currentUser?.name || 'User' }}</span>
+          </h1>
+          <div class="role-badge">
+            <mat-icon>{{ getRoleIcon(currentUser?.role) }}</mat-icon>
+            <span>{{ currentUser?.role | titlecase }}</span>
+          </div>
+        </div>
+        <p class="dashboard-subtitle">{{ getDashboardSubtitle() }}</p>
+      </div>
+      <div class="header-actions">
+        <button class="action-btn primary" (click)="navigateTo('/diagnosis')">
+          <mat-icon>psychology</mat-icon>
+          <span>AI Diagnosis</span>
+          <div class="btn-ripple"></div>
+        </button>
+        <button class="action-btn secondary" (click)="navigateTo('/appointments')">
+          <mat-icon>event</mat-icon>
+          <span>Book Appointment</span>
+          <div class="btn-ripple"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Overview -->
+  <div class="stats-section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <mat-icon>analytics</mat-icon>
+        System Overview
+      </h2>
+      <div class="section-actions">
+        <button class="refresh-btn" (click)="refreshData()">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </div>
+    </div>
+    
+    <div class="stats-grid">
+      <div class="stat-card primary" (click)="navigateTo('/medical-records')">
+        <div class="card-header">
+          <div class="card-icon">
+            <mat-icon>people</mat-icon>
+          </div>
+          <div class="card-trend positive">
+            <mat-icon>trending_up</mat-icon>
+            <span>+12%</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <h3 class="card-value">{{ stats?.overview?.totalPatients || 0 }}</h3>
+          <p class="card-title">Total Patients</p>
+          <p class="card-subtitle">Registered in system</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">View Details</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </div>
+
+      <div class="stat-card success" (click)="navigateTo('/appointments')">
+        <div class="card-header">
+          <div class="card-icon">
+            <mat-icon>event</mat-icon>
+          </div>
+          <div class="card-trend positive">
+            <mat-icon>trending_up</mat-icon>
+            <span>+8%</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <h3 class="card-value">{{ stats?.overview?.totalAppointments || 0 }}</h3>
+          <p class="card-title">Today's Appointments</p>
+          <p class="card-subtitle">Scheduled for today</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">View Details</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </div>
+
+      <div class="stat-card info" (click)="navigateTo('/diagnosis')">
+        <div class="card-header">
+          <div class="card-icon">
+            <mat-icon>psychology</mat-icon>
+          </div>
+          <div class="card-trend positive">
+            <mat-icon>trending_up</mat-icon>
+            <span>+5%</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <h3 class="card-value">{{ stats?.overview?.totalDiagnoses || 0 }}</h3>
+          <p class="card-title">AI Diagnoses</p>
+          <p class="card-subtitle">Last 24 hours</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">View Details</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </div>
+
+      <div class="stat-card warning" (click)="navigateTo('/treatments')">
+        <div class="card-header">
+          <div class="card-icon">
+            <mat-icon>local_hospital</mat-icon>
+          </div>
+          <div class="card-trend positive">
+            <mat-icon>trending_up</mat-icon>
+            <span>+3%</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <h3 class="card-value">{{ stats?.overview?.totalTreatments || 0 }}</h3>
+          <p class="card-title">Active Treatments</p>
+          <p class="card-subtitle">Ongoing care</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">View Details</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="content-grid">
+    <!-- Recent Activity -->
+    <div class="activity-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <mat-icon>history</mat-icon>
+          Recent Activity
+        </h2>
+        <button class="view-all-btn" (click)="navigateTo('/reports')">
+          View All
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+      
+      <div class="activity-timeline">
+        <div class="activity-item" *ngFor="let diagnosis of stats?.recentActivity?.recentDiagnoses">
+          <div class="activity-icon">
+            <mat-icon>psychology</mat-icon>
+          </div>
+          <div class="activity-content">
+            <h4 class="activity-title">{{ diagnosis.patient }}</h4>
+            <p class="activity-description">{{ diagnosis.diagnosis }}</p>
+            <span class="activity-time">{{ diagnosis.date | date:'short' }}</span>
+          </div>
+          <div class="activity-confidence">
+            <div class="confidence-meter">
+              <div class="confidence-fill" [style.width.%]="diagnosis.confidence * 100"></div>
+            </div>
+            <span class="confidence-text">{{ (diagnosis.confidence * 100).toFixed(1) }}%</span>
+          </div>
+        </div>
+        
+        <div class="activity-item" *ngFor="let appointment of stats?.recentActivity?.upcomingAppointments">
+          <div class="activity-icon appointment">
+            <mat-icon>event</mat-icon>
+          </div>
+          <div class="activity-content">
+            <h4 class="activity-title">{{ appointment.patient }}</h4>
+            <p class="activity-description">Appointment with {{ appointment.doctor }}</p>
+            <span class="activity-time">{{ appointment.date | date:'short' }}</span>
+          </div>
+          <div class="activity-status">
+            <span class="status-badge" [class]="'status-' + appointment.status">
+              {{ appointment.status | titlecase }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <mat-icon>flash_on</mat-icon>
+          Quick Actions
+        </h2>
+      </div>
+      
+      <div class="quick-actions-grid">
+        <button class="quick-action-btn" (click)="navigateTo('/diagnosis')">
+          <div class="action-icon">
+            <mat-icon>psychology</mat-icon>
+          </div>
+          <div class="action-content">
+            <h4>AI Diagnosis</h4>
+            <p>Start symptom analysis</p>
+          </div>
+        </button>
+        
+        <button class="quick-action-btn" (click)="navigateTo('/appointments')">
+          <div class="action-icon">
+            <mat-icon>event</mat-icon>
+          </div>
+          <div class="action-content">
+            <h4>Book Appointment</h4>
+            <p>Schedule with doctor</p>
+          </div>
+        </button>
+        
+        <button class="quick-action-btn" (click)="navigateTo('/medical-records')">
+          <div class="action-icon">
+            <mat-icon>folder</mat-icon>
+          </div>
+          <div class="action-content">
+            <h4>Medical Records</h4>
+            <p>View patient data</p>
+          </div>
+        </button>
+        
+        <button class="quick-action-btn" (click)="navigateTo('/reports')">
+          <div class="action-icon">
+            <mat-icon>assessment</mat-icon>
+          </div>
+          <div class="action-content">
+            <h4>Generate Report</h4>
+            <p>Create medical reports</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role-Specific Dashboard -->
+  <div class="role-dashboard" *ngIf="currentUser?.role === 'admin'">
+    <div class="section-header">
+      <h2 class="section-title">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Admin Panel
+      </h2>
+    </div>
+    
+    <div class="admin-grid">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <mat-icon>people</mat-icon>
+          <h3>User Management</h3>
+        </div>
+        <p>Manage system users and permissions</p>
+        <button class="admin-action-btn" (click)="navigateTo('/users')">
+          Manage Users
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+      
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <mat-icon>settings</mat-icon>
+          <h3>System Settings</h3>
+        </div>
+        <p>Configure system parameters</p>
+        <button class="admin-action-btn" (click)="navigateTo('/settings')">
+          Open Settings
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+      
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <mat-icon>analytics</mat-icon>
+          <h3>System Analytics</h3>
+        </div>
+        <p>View detailed system analytics</p>
+        <button class="admin-action-btn" (click)="navigateTo('/analytics')">
+          View Analytics
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

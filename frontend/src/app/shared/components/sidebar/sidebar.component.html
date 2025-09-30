@@ -1,0 +1,71 @@
+<aside class="sidebar" [class.collapsed]="isCollapsed">
+  <!-- Sidebar Header -->
+  <div class="sidebar-header">
+    <div class="sidebar-logo" *ngIf="!isCollapsed">
+      <div class="logo-icon">
+        <mat-icon>medical_services</mat-icon>
+      </div>
+      <div class="logo-text">
+        <h2>MESMTF</h2>
+        <span>Medical System</span>
+      </div>
+    </div>
+    <button class="toggle-btn" (click)="toggleSidebar()">
+      <mat-icon>{{ isCollapsed ? 'menu' : 'menu_open' }}</mat-icon>
+    </button>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-items">
+        <div 
+          *ngFor="let item of getFilteredMenuItems()" 
+          class="nav-item"
+          [class.active]="isActiveRoute(item.route)"
+          [class.has-children]="item.children">
+          
+          <!-- Main Menu Item -->
+          <button 
+            class="nav-link"
+            (click)="navigateTo(item.route)"
+            [class.active]="isActiveRoute(item.route)">
+            <div class="nav-icon">
+              <mat-icon>{{ item.icon }}</mat-icon>
+            </div>
+            <span class="nav-label" *ngIf="!isCollapsed">{{ item.label }}</span>
+            <span class="nav-badge" *ngIf="item.badge && !isCollapsed">{{ item.badge }}</span>
+            <mat-icon class="nav-arrow" *ngIf="item.children && !isCollapsed">keyboard_arrow_down</mat-icon>
+          </button>
+
+          <!-- Submenu -->
+          <div class="submenu" *ngIf="item.children && !isCollapsed">
+            <button 
+              *ngFor="let child of item.children"
+              class="submenu-link"
+              (click)="navigateTo(child.route)"
+              [class.active]="isActiveRoute(child.route)">
+              <div class="submenu-icon">
+                <mat-icon>{{ child.icon }}</mat-icon>
+              </div>
+              <span class="submenu-label">{{ child.label }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar Footer -->
+  <div class="sidebar-footer" *ngIf="!isCollapsed">
+    <div class="user-info">
+      <div class="user-avatar">
+        <mat-icon>person</mat-icon>
+      </div>
+      <div class="user-details">
+        <h4>{{ currentUser?.name }}</h4>
+        <span>{{ currentUser?.role | titlecase }}</span>
+      </div>
+    </div>
+  </div>
+</aside>

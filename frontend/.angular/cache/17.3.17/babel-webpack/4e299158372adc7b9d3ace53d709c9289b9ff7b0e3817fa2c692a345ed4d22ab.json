@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const pharmacyRoutes = [{\n  path: '',\n  loadComponent: () => import('./pharmacy.component').then(m => m.PharmacyComponent)\n}];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

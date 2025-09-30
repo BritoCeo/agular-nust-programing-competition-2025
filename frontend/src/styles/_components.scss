@@ -1,0 +1,418 @@
+// Modern Card Component
+.modern-card {
+  @include card;
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  
+  &__header {
+    @include flex-between;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  &__title {
+    @include heading-3;
+    margin-bottom: 0;
+  }
+  
+  &__content {
+    @include body-base;
+  }
+  
+  &__actions {
+    @include flex-center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--border-light);
+  }
+}
+
+// Modern Button Components
+.btn {
+  @include button-base;
+  
+  &--primary {
+    @include button-primary;
+  }
+  
+  &--secondary {
+    @include button-secondary;
+  }
+  
+  &--outline {
+    @include button-outline;
+  }
+  
+  &--ghost {
+    @include button-ghost;
+  }
+  
+  &--small {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    min-height: 32px;
+  }
+  
+  &--large {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-lg);
+    min-height: 48px;
+  }
+  
+  &--full {
+    width: 100%;
+  }
+  
+  &--icon {
+    padding: var(--spacing-sm);
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+// Modern Form Components
+.form-group {
+  margin-bottom: var(--spacing-md);
+  
+  &__label {
+    @include body-small;
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+  }
+  
+  &__input {
+    @include input-base;
+  }
+  
+  &__textarea {
+    @include input-base;
+    min-height: 100px;
+    resize: vertical;
+  }
+  
+  &__select {
+    @include input-base;
+    cursor: pointer;
+  }
+  
+  &__error {
+    @include caption;
+    color: var(--error-main);
+    margin-top: var(--spacing-xs);
+  }
+  
+  &__help {
+    @include caption;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-xs);
+  }
+}
+
+// Modern Input Components
+.input {
+  @include input-base;
+  
+  &--error {
+    border-color: var(--error-main);
+    
+    &:focus {
+      border-color: var(--error-main);
+      box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.1);
+    }
+  }
+  
+  &--success {
+    border-color: var(--success-main);
+    
+    &:focus {
+      border-color: var(--success-main);
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+  }
+}
+
+// Modern Table Components
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--background-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow-light);
+  
+  &__header {
+    background: var(--background-secondary);
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  &__row {
+    border-bottom: 1px solid var(--border-light);
+    transition: background-color var(--transition-fast);
+    
+    &:hover {
+      background: var(--background-secondary);
+    }
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  
+  &__cell {
+    padding: var(--spacing-md);
+    text-align: left;
+    vertical-align: middle;
+    
+    &--header {
+      @include body-small;
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    &--center {
+      text-align: center;
+    }
+    
+    &--right {
+      text-align: right;
+    }
+  }
+}
+
+// Modern Badge Components
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  
+  &--primary {
+    background: var(--primary-100);
+    color: var(--primary-700);
+  }
+  
+  &--secondary {
+    background: var(--secondary-100);
+    color: var(--secondary-700);
+  }
+  
+  &--success {
+    background: var(--success-100);
+    color: var(--success-700);
+  }
+  
+  &--warning {
+    background: var(--warning-100);
+    color: var(--warning-700);
+  }
+  
+  &--error {
+    background: var(--error-100);
+    color: var(--error-700);
+  }
+  
+  &--info {
+    background: var(--info-100);
+    color: var(--info-700);
+  }
+  
+  &--neutral {
+    background: var(--gray-100);
+    color: var(--gray-700);
+  }
+}
+
+// Modern Alert Components
+.alert {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  border-left: 4px solid;
+  margin-bottom: var(--spacing-md);
+  
+  &--info {
+    background: var(--info-50);
+    border-color: var(--info-main);
+    color: var(--info-700);
+  }
+  
+  &--success {
+    background: var(--success-50);
+    border-color: var(--success-main);
+    color: var(--success-700);
+  }
+  
+  &--warning {
+    background: var(--warning-50);
+    border-color: var(--warning-main);
+    color: var(--warning-700);
+  }
+  
+  &--error {
+    background: var(--error-50);
+    border-color: var(--error-main);
+    color: var(--error-700);
+  }
+}
+
+// Modern Loading Components
+.loading {
+  @include flex-center;
+  padding: var(--spacing-xl);
+  
+  &__spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-light);
+    border-top: 3px solid var(--primary-main);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  &__text {
+    @include body-small;
+    margin-left: var(--spacing-sm);
+    color: var(--text-secondary);
+  }
+}
+
+// Modern Modal Components
+.modal {
+  &__backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: var(--z-modal-backdrop);
+    @include fade-in;
+  }
+  
+  &__content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--background-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 40px var(--shadow-dark);
+    z-index: var(--z-modal);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+    @include slide-up;
+  }
+  
+  &__header {
+    @include flex-between;
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  &__title {
+    @include heading-3;
+    margin-bottom: 0;
+  }
+  
+  &__body {
+    padding: var(--spacing-lg);
+  }
+  
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    border-top: 1px solid var(--border-light);
+  }
+}
+
+// Modern Navigation Components
+.nav {
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  &__item {
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  &__link {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    
+    &:hover {
+      background: var(--background-secondary);
+      color: var(--text-primary);
+    }
+    
+    &--active {
+      background: var(--primary-100);
+      color: var(--primary-main);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+  
+  &__icon {
+    margin-right: var(--spacing-sm);
+    font-size: var(--font-size-lg);
+  }
+}
+
+// Modern Grid Components
+.grid {
+  display: grid;
+  gap: var(--spacing-md);
+  
+  &--2 {
+    grid-template-columns: repeat(2, 1fr);
+    
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  &--3 {
+    grid-template-columns: repeat(3, 1fr);
+    
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  &--4 {
+    grid-template-columns: repeat(4, 1fr);
+    
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+}

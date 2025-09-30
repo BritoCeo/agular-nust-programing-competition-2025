@@ -1,0 +1,226 @@
+// ===== MEDICAL CARD =====
+.medical-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  
+  &.clickable {
+    cursor: pointer;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+      
+      .card-footer {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+  
+  &.loading {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  
+  // Color variants
+  &.card-primary {
+    border-top: 4px solid #2196F3;
+    
+    .card-icon {
+      background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+    }
+  }
+  
+  &.card-success {
+    border-top: 4px solid #4CAF50;
+    
+    .card-icon {
+      background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+    }
+  }
+  
+  &.card-warning {
+    border-top: 4px solid #FF9800;
+    
+    .card-icon {
+      background: linear-gradient(135deg, #FF9800 0%, #FFC107 100%);
+    }
+  }
+  
+  &.card-info {
+    border-top: 4px solid #00BCD4;
+    
+    .card-icon {
+      background: linear-gradient(135deg, #00BCD4 0%, #2196F3 100%);
+    }
+  }
+  
+  &.card-danger {
+    border-top: 4px solid #F44336;
+    
+    .card-icon {
+      background: linear-gradient(135deg, #F44336 0%, #E91E63 100%);
+    }
+  }
+}
+
+// ===== CARD HEADER =====
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .card-trend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    
+    mat-icon {
+      font-size: 16px;
+      
+      &.trend-up {
+        color: #4CAF50;
+      }
+      
+      &.trend-down {
+        color: #F44336;
+      }
+    }
+    
+    .trend-positive {
+      color: #4CAF50;
+    }
+    
+    .trend-negative {
+      color: #F44336;
+    }
+  }
+}
+
+// ===== CARD CONTENT =====
+.card-content {
+  margin-bottom: 16px;
+  
+  .card-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 8px 0;
+    line-height: 1;
+  }
+  
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 4px 0;
+  }
+  
+  .card-subtitle {
+    font-size: 14px;
+    color: #718096;
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+// ===== CARD FOOTER =====
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  
+  .card-link {
+    color: #2196F3;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  mat-icon {
+    color: #2196F3;
+    font-size: 18px;
+  }
+}
+
+// ===== LOADING OVERLAY =====
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+}
+
+// ===== RESPONSIVE DESIGN =====
+@media (max-width: 768px) {
+  .medical-card {
+    padding: 20px;
+    
+    .card-content {
+      .card-value {
+        font-size: 28px;
+      }
+      
+      .card-title {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .medical-card {
+    padding: 16px;
+    
+    .card-header {
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+    }
+    
+    .card-content {
+      .card-value {
+        font-size: 24px;
+      }
+      
+      .card-title {
+        font-size: 14px;
+      }
+      
+      .card-subtitle {
+        font-size: 12px;
+      }
+    }
+  }
+}
